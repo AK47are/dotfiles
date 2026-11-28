@@ -15,9 +15,27 @@ SetTimer CheckCapsLockState, 1000
 *CapsLock::Send "{RCtrl downR}"
 *CapsLock up::Send "{RCtrl up}"
 
+; <==================== 层键表 ====================>
+; 源键 → 目标键，目标只在这里定义一次。
+; 按下那半仍要逐条静态声明：#HotIf 只作用于静态热键，Hotkey() 动态注册不继承条件
+; （实测在 #HotIf false 之下动态注册的热键照样触发），而条件不成立时不能拦键。
+; 抬起不需要条件，由下面的循环按同一张表注册，以后加键不会漏掉抬起。
+LayerKeys := Map(
+    "n", "Down",
+    "p", "Up",
+    ",", "Left",
+    ".", "Right",
+    "h", "Backspace",
+    "i", "Tab",
+    "m", "Enter",
+    "[", "Escape",
+)
+
 ; 层内按住。层自己发出的 RCtrl 在整个按住期间必须让位，
 ; 否则前台程序会把这次 Backspace 读成词级删除。
-LayerPress(key) {
+LayerPress(src) {
+    global LayerKeys
+    key := LayerKeys[src]
     if IsKeyPressed(key) {
         SendEvent("{" key " down}")   ; 物理自动重复，补发按下即可
         return
@@ -26,7 +44,11 @@ LayerPress(key) {
     PressKey(key)
 }
 
-LayerRelease(key) {
+; 第二个参数是 AHK 传给热键回调的热键名。这里通过 Bind 把 src 绑成第一位，
+; 热键名就成了第二位，用变长形参收下它，否则每次松开都会报「参数过多」。
+LayerRelease(src, *) {
+    global LayerKeys
+    key := LayerKeys[src]
     ReleaseKey(key)
     if GetKeyState("CapsLock", "P")
         Send "{RCtrl downR}"
@@ -42,27 +64,22 @@ LayerSend(combo) {
 
 ; <==================== 导航键 ====================>
 ; 全部带 * 通配：按住 CapsLock 时 RCtrl 逻辑上已按下，不带 * 的热键不会匹配。
+; 判据读物理状态，注入的 CapsLock 不会让它成立，这是有意的：只有真按键才算数。
 #HotIf GetKeyState("CapsLock", "P") && !GetKeyState("Alt", "P")
-*n::LayerPress("Down")        ; CapsLock + n = 向下箭头
-*p::LayerPress("Up")          ; CapsLock + p = 向上箭头
-*,::LayerPress("Left")        ; CapsLock + , = 向左箭头
-*.::LayerPress("Right")       ; CapsLock + . = 向右箭头
-*h::LayerPress("Backspace")   ; CapsLock + h = Backspace
-*i::LayerPress("Tab")         ; CapsLock + i = Tab
-*m::LayerPress("Enter")       ; CapsLock + m = Enter
-*[::LayerPress("Escape")      ; CapsLock + [ = ESC
+*n::LayerPress("n")     ; CapsLock + n = 向下箭头
+*p::LayerPress("p")     ; CapsLock + p = 向上箭头
+*,::LayerPress(",")     ; CapsLock + , = 向左箭头
+*.::LayerPress(".")     ; CapsLock + . = 向右箭头
+*h::LayerPress("h")     ; CapsLock + h = Backspace
+*i::LayerPress("i")     ; CapsLock + i = Tab
+*m::LayerPress("m")     ; CapsLock + m = Enter
+*[::LayerPress("[")     ; CapsLock + [ = ESC
 #HotIf
 
 ; 抬起不受层的判据约束：若先松开 CapsLock 再松开字母，判据已经为假，抬起就发不出去，
 ; 合成的键会一直按着。~ 表示放行按键事件本身，up 事件照常到前台程序。
-~*n up::LayerRelease("Down")
-~*p up::LayerRelease("Up")
-~*, up::LayerRelease("Left")
-~*. up::LayerRelease("Right")
-~*h up::LayerRelease("Backspace")
-~*i up::LayerRelease("Tab")
-~*m up::LayerRelease("Enter")
-~*[ up::LayerRelease("Escape")
+for src, target in LayerKeys
+    Hotkey("~*" src " up", LayerRelease.Bind(src), "On")
 
 ; <==================== 词级键 ====================>
 ; CapsLock 与本机 Alt 同时按住时接管上面同名的三个键
