@@ -132,7 +132,7 @@ toggleWindowVisibility(cls, exe) {
   if WinExist(winSpec) {
     if WinActive(winSpec) {
       WinHide(winSpec)
-      Send("!{Esc}")
+      activateLastActiveWindow()
     } else {
       WinShow(winSpec)
       WinActivate(winSpec)
