@@ -1,6 +1,11 @@
-AGENTS.md
 .omp/*
 !.omp/agent/
--- nvim 局部配置文件
+# nvim 局部配置文件
 .nvim.lua
 .lazy.lua
+# DSH 的 worktree 与临时产物统一放在仓库内的 .agents 下，永不进入版本库
+**/.agents/*
+# 例外：共享领域文档只有 docs 目录与 CONTEXT 词表变种需要入库
+!**/.agents/docs/
+!**/.agents/CONTEXT.md
+!**/.agents/CONTEXT-MAP.md
