@@ -1,4 +1,4 @@
-These are the global style rules carried over from oh-my-pi. They apply in every session and every project; more specific workspace instructions take precedence over them.
+These are the global style rules. They apply in every session and every project; more specific workspace instructions take precedence over them.
 
 ## User Preferences
 
