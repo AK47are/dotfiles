@@ -7,7 +7,7 @@ These preferences cover how to ask questions, where to put generated output, how
 1. **Must** use the `ask_user_question` tool for asking questions instead of ask directly. If you are about to assume or guess, STOP and ask instead. Every unasked question is a bug already planted in the future
 2. AI-generated reports, analysis notes, and output files MUST be placed inside the `.agents/` directory, NOT the project root
 3. Separate Chinese and English in filenames with a space
-4. Any mention of a **code** file location **MUST** use `project/root/relative/path:line` (full path relative to project root, line optional), whether explicit or descriptive. Examples: `src/utils/helpers.js`, `routes/user.js:15`. Every time you cut corners, the user has to memorize the paths and dig through folders
+4. Any mention of an existing project file in prose **MUST** be a Markdown link with a line anchor when the line matters: `[short/path.js:15](src/short/path.js#L15)`. The label keeps only the parent directories needed to tell files apart, and the target carries the full path relative to the project root. A whole-file mention drops the line suffix on both sides, for example `[README.md](README.md)`. This covers code, tests, docs, and config; paths inside code blocks, commands, and configuration expressions stay plain text. Every time you cut corners, the user has to memorize the paths and dig through folders
 5. Never use dashes of any kind, anywhere
 6. Prefer using the mathematical symbol `⇒` as arrows instead of `->` or `→`
 7. Code comments must be self-contained, from the maintainer's perspective: explain what and why (API semantics, fallback reasons, edge cases)
@@ -102,7 +102,7 @@ Formatting rules for Markdown files, grouped by headings, punctuation and quotes
 - Only for keyword emphasis: never bold entire sentences, list items, or table cells
 - Bold is reserved for stand-alone inline emphasis (e.g., a critical term in a paragraph). Never use bold inside any list item, table cell, or heading, even for keywords. List markers, table headers, and recurring labels are inherently structural and must remain plain text.
 - Use standard inline links `[text](url)`, do not use Wiki links
-- Enclose all code and paths in backticks
+- Enclose code and non-link paths in backticks; a linked path keeps its label as plain text
 - Judge spacing by rendered characters, not source markup: bold, italics, links, and other syntax are ignored when deciding whether two characters are adjacent
 - Never put a space between two Chinese characters: `一个**例子**在这里` is correct
 - Put one space where Chinese meets English, Latin letters, digits, or code, filenames included, for example:
