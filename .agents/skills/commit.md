@@ -10,10 +10,10 @@ Run the following command and analyze the diff to determine how to group the cha
 git status && git diff HEAD && git log -10 --format="%h %s %n%b"
 ```
 
-Each commit should represent exactly one logical change — a single bug fix, feature, or refactor. Never dump unrelated changes into one commit or split a single logical change across multiple.
+Each commit should represent exactly one logical change: a single bug fix, feature, or refactor. Never dump unrelated changes into one commit or split a single logical change across multiple.
 
 
-## Commit
+## Committing
 
 Use the following command to stage files and review what will be committed:
 
@@ -29,9 +29,9 @@ Then commit the changes. The commit message should follow the repo's existing st
 
 A commit must be self-contained. The message has three parts:
 
-- Header: *where*. Provide enough distinguishing labels (the where) to differentiate this commit from others
+- Header: where. Provide enough distinguishing labels (the where) to differentiate this commit from others
     - Keep it concise, within 60 chars
-- Body: *why*. Explains the reason, context, tradeoffs, or constraints that are not **obvious** from the code
+- Body: why. Explains the reason, context, tradeoffs, or constraints that are not obvious from the code
     - Never invent reasons, context, or tradeoffs not supported by the diff, codebase, or user input
     - Never repeat the header or restate what the diff already shows
     - Never list file paths or implementation steps
@@ -39,6 +39,6 @@ A commit must be self-contained. The message has three parts:
     - Prefer blank lines or list items as visual separators
     - Prefer a single-line message when the diff needs no explanation
     - Write from the repository owner's point of view, not from the agent's or a reviewer's
-- Diff: *how*. The files and changes being committed
+- Diff: how. The files and changes being committed
 
 Together, they form a complete picture without redundancy.

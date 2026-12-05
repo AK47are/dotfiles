@@ -1,6 +1,6 @@
 ---
 name: usql
-description: Use usql to query any database — Oracle, PostgreSQL, MySQL, and more. You must read this skill specification before using usql.
+description: Use usql to query any database: Oracle, PostgreSQL, MySQL, and more. You must read this skill specification before using usql.
 ---
 
 ## Install
@@ -26,15 +26,15 @@ usql [flags]... [DSN]
 |------|---------|--------|
 | `-c "SQL"` | Run single SQL command, then exit | Default: inline queries |
 | `-f file.sql` | Execute SQL file, then exit | Multi-statement or long scripts |
-| `-q` | Quiet mode — suppress messages, output only | Clean output for AI parsing |
+| `-q` | Quiet mode: suppress messages, output only | Clean output for AI parsing |
 | `-o FILE` | Write output to file, not stdout | Save results for later inspection |
-| `-A` | Unaligned, pipe-delimited, with headers | **Default** — compact, parseable |
+| `-A` | Unaligned, pipe-delimited, with headers | Default: compact, parseable |
 | `-J` | JSON | Post-processing, nested data |
 | `-F "x"` | Custom field separator (default `\|` for -A, `,` for -C) | When default delimiter conflicts |
 
 
 ## MUST
 
-**Critical: SELECT-only by default.** AI agents MUST NOT execute INSERT, UPDATE, DELETE, or any DDL statements.
+Critical: SELECT-only by default. AI agents MUST NOT execute INSERT, UPDATE, DELETE, or any DDL statements.
 
-**Query with restraint.** Fetch only the columns and rows you need. Add `LIMIT` by default, and prefer narrow `WHERE` clauses over dumping entire tables.
+Query with restraint. Fetch only the columns and rows you need. Add `LIMIT` by default, and prefer narrow `WHERE` clauses over dumping entire tables.
