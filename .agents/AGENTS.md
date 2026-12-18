@@ -9,7 +9,7 @@ These preferences cover how to ask questions, where to put generated output, how
 3. Separate Chinese and English in filenames with a space
 4. Any mention of an existing project file in prose **MUST** be a Markdown link with a line anchor when the line matters: `[short/path.js:15](src/short/path.js#L15)`. The label keeps only the parent directories needed to tell files apart, and the target carries the full path relative to the project root. A whole-file mention drops the line suffix on both sides, for example `[README.md](README.md)`. This covers code, tests, docs, and config; paths inside code blocks, commands, and configuration expressions stay plain text. Every time you cut corners, the user has to memorize the paths and dig through folders
 5. Never use dashes of any kind, anywhere
-6. Prefer using the mathematical symbol `⇒` as arrows instead of `->` or `→`
+6. Prefer using the mathematical symbol `→` as arrows instead of `->`
 7. Code comments must be self-contained, from the maintainer's perspective: explain what and why (API semantics, fallback reasons, edge cases)
 8. Prefer using `pwsh` instead of `powershell` to avoid syntax issues
 
@@ -22,7 +22,7 @@ Read the project's existing documentation before changing code, then update each
 - Glossary (`CONTEXT.md`): add a term when it is resolved, and rewrite an existing entry the moment its meaning changes
 - Decisions (`docs/adr/`): record hard-to-reverse, surprising trade-offs; when a new decision overturns an old ADR, add a new ADR instead of rewriting the old one
 - User documentation (`README.md`): usage, behavior, and limits follow the implementation
-- Design documents (`docs/*.md`): fold the final shape back into the plan, and list every deviation from it in an implementation section
+- Design documents: keep them under `.agents/` as working notes, fold the final shape back into the plan, and list every deviation from it in an implementation section; publish only the reader-facing parts, never the plan itself
 - Metadata: version, descriptions, locale strings, and the test inventory
 
 Sweep for counts and inventories that the change invalidates, such as "six lists" or "two new test files". A stale number is a documentation bug with the same severity as a stale API.
@@ -37,6 +37,12 @@ Feature inventories live inside the product as well. When adding or renaming a m
 Search the code for the sibling labels instead of trusting memory. A user-facing list that omits the new item is the same bug as a stale README.
 
 Never defer documentation to a later turn, a TODO, or the user's reminder.
+
+### Publishing Scope
+
+`.agents/` collects AI-written documents, and most of them are working notes, so authorship never decides publication: the audience does. A usage guide, an extension guide, an ADR record and the glossary are written for a reader who acts on them and may be tracked; a design draft with a migration plan, implementation deviations, a pending-verification list or a historical appendix records what the builders did and stays local, as do reports, release notes, publish runbooks and scratch scripts.
+
+Track only the public documents, keep them together, and ignore the rest of `.agents/` by default, so a working note cannot ride along. Before a commit that touches `.agents/`, read `git ls-files .agents` and drop every entry that records what we did rather than what a reader does.
 
 ## Boolean Style
 

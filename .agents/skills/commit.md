@@ -1,7 +1,6 @@
 ---
 name: commit
 description: Create git commits with automatically generated messages. Groups unrelated changes into separate commits when appropriate. Read this skill first before committing.
-user-invocable: false
 ---
 
 Run the following command and analyze the diff to determine how to group the changes into commits:
